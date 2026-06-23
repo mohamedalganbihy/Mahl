@@ -3,157 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>سنترال محمد الجنبيهي - الإدارة الذكية</title>
+    <title>سنترال محمد الجنبيهي - النظام الإداري المتكامل</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        :root { --primary-color: #0d6efd; --bg-body: #0a0e17; --customer-color: #ff9999; --card-bg: #1a1d24; --border-color: #2a2e38; --text-light: #eef2ff; }
-        body { background-color: var(--bg-body); font-family: 'Segoe UI', system-ui; padding-bottom: 50px; color: var(--text-light); }
-        .brand-header { background: linear-gradient(135deg, #0d6efd 0%, #00cec9 100%); color: white; padding: 15px; border-radius: 0 0 20px 20px; display: flex; align-items: center; gap: 15px; }
-        .brand-header h1 { font-size: 1.2rem; font-weight: 900; margin: 0; flex-grow: 1; text-align: center; }
+        :root { 
+            --primary-color: #0d6efd; 
+            --bg-body: #0a0e17; 
+            --customer-color: #ff9999; 
+            --card-bg: #1a1d24; 
+            --border-color: #2a2e38; 
+            --text-light: #eef2ff; 
+        }
+        body { background-color: var(--bg-body); font-family: 'Segoe UI', system-ui; padding-bottom: 60px; color: var(--text-light); }
         
-        .stats-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px; }
-        .stat-card { background: var(--card-bg); padding: 10px 5px; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); }
-        .stat-card .val { font-weight: bold; font-size: 1.1rem; display: block; }
-        .stat-card .lbl { font-size: 0.6rem; color: #aaa; }
+        /* الهيدر الموحد */
+        .brand-header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 15px; border-radius: 0 0 20px 20px; display: flex; align-items: center; gap: 15px; border-bottom: 2px solid var(--primary-color); }
+        .brand-header h1 { font-size: 1.2rem; font-weight: 900; margin: 0; flex-grow: 1; text-align: center; letter-spacing: 1px; }
+        
+        /* شبكة الإحصائيات الموحدة */
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; }
+        @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+        .stat-card { background: var(--card-bg); padding: 12px 5px; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); }
+        .stat-card .val { font-weight: bold; font-size: 1.2rem; display: block; }
+        .stat-card .lbl { font-size: 0.75rem; color: #aaa; }
 
+        /* أدوات الفلترة */
         .filter-section { background: var(--card-bg); padding: 12px; margin: 0 10px 15px; border-radius: 12px; border: 1px solid var(--border-color); }
 
-        #devContainer { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 0 10px; }
-        @media (min-width: 1024px) { #devContainer { grid-template-columns: 1fr 1fr 1fr; } }
+        /* الحاويات وشبكة العرض */
+        .cards-container { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 0 10px; }
+        @media (min-width: 1024px) { .cards-container { grid-template-columns: 1fr 1fr 1fr; } }
 
-        .device-card { background: var(--card-bg); border-radius: 15px; padding: 15px; border-right: 5px solid var(--primary-color); position: relative; }
-        .notes-area { background: #00000040; padding: 5px; border-radius: 5px; font-size: 0.75rem; color: #ffeb3b; margin-top: 5px; border: 1px solid #444; }
-        .extra-info { font-size: 0.75rem; color: #a29bfe; margin-top: 3px; display: flex; flex-wrap: wrap; gap: 10px; }
+        /* كروت العرض الموحدة */
+        .device-card { background: var(--card-bg); border-radius: 15px; padding: 15px; position: relative; border: 1px solid var(--border-color); transition: transform 0.2s; }
+        .device-card:hover { transform: translateY(-2px); }
+        
+        /* ألوان الحواف الجانبية لتمييز الأقسام */
+        .border-maintenance { border-right: 5px solid #0d6efd; }
+        .border-debt-to-me { border-right: 5px solid #2ecc71; }
+        .border-debt-on-me { border-right: 5px solid #e74c3c; }
+        .border-order { border-right: 5px solid #f39c12; }
+        .border-inventory { border-right: 5px solid #20bf6b; }
+        .border-task { border-right: 5px solid #6c5ce7; }
+        
+        .notes-area { background: #00000040; padding: 6px; border-radius: 6px; font-size: 0.75rem; color: #ffeb3b; margin-top: 5px; border: 1px solid #444; }
+        .extra-info { font-size: 0.75rem; color: #a29bfe; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; }
         
         .form-control, .form-select { background-color: #2a2e38 !important; border-color: #444 !important; color: #ffffff !important; }
         .form-control::placeholder { color: #888 !important; }
         
+        /* الأيقونات */
         .wa-icon { color: #25d366; font-size: 1.3rem; cursor: pointer; }
         .del-icon { color: #ff5252; font-size: 1.1rem; cursor: pointer; }
-        .list-item { background: var(--card-bg); padding: 12px; border-radius: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-right: 4px solid #17a2b8; }
-        #loading-overlay { position: fixed; inset: 0; background: #0a0e17; display: none; justify-content: center; align-items: center; z-index: 9999; }
+        .edit-icon { color: #00cec9; font-size: 1.1rem; cursor: pointer; }
         
-        .status-unrepairable { background-color: #721c24 !important; color: #f8d7da !important; }
+        .list-item { background: var(--card-bg); padding: 12px; border-radius: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-right: 4px solid #17a2b8; border-top: 1px solid var(--border-color); }
+        #loading-overlay { position: fixed; inset: 0; background: rgba(10, 14, 23, 0.85); display: none; justify-content: center; align-items: center; z-index: 9999; }
+        
+        .status-low, .status-unrepairable { background-color: #721c24 !important; color: #f8d7da !important; }
+        .scanner-box { background: #000; border: 2px dashed #20bf6b; border-radius: 10px; overflow: hidden; display: none; margin-bottom: 10px; position: relative; }
     </style>
 </head>
 <body>
 
 <div id="loading-overlay"><div class="spinner-border text-primary"></div></div>
 
+<!-- الهيدر الرئيسي للمحل -->
 <div class="brand-header">
-    <button class="btn text-white" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"><i class="fas fa-bars"></i></button>
-    <h1>سنترال محمد الجنبيهي</h1>
+    <button class="btn text-white fs-4" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"><i class="fas fa-bars"></i></button>
+    <h1>سنترال محمد الجنبيهي - النظام الإداري الموحد</h1>
 </div>
 
-<div class="stats-container">
-    <div class="stat-card"><span class="val text-info" id="stat-receive">0</span><span class="lbl">استلام</span></div>
-    <div class="stat-card"><span class="val text-warning" id="stat-active">0</span><span class="lbl">قيد العمل</span></div>
-    <div class="stat-card"><span class="val text-success" id="stat-ready">0</span><span class="lbl">جاهز</span></div>
-    <div class="stat-card"><span class="val text-secondary" id="stat-delivered">0</span><span class="lbl">تم التسليم</span></div>
-</div>
-
-<div class="filter-section">
-    <div class="row g-2">
-        <div class="col-6">
-            <input type="text" id="search" class="form-control form-control-sm" placeholder="بحث بالاسم أو الجهاز..." onkeyup="runFilter()">
-        </div>
-        <div class="col-4">
-            <select id="statusFilter" class="form-select form-select-sm" onchange="runFilter()">
-                <option value="الكل">كل الحالات</option>
-                <option value="جاهز للصيانة">استلام</option>
-                <option value="قيد الصيانة">قيد الصيانة</option>
-                <option value="انتهى (جاهز)">جاهز للتسليم</option>
-                <option value="تم التسليم">تم التسليم</option>
-                <option value="قطع غير متوفرة">نواقص</option>
-                <option value="غير قابل للصيانة">غير قابل للإصلاح</option>
-            </select>
-        </div>
-        <div class="col-2">
-            <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#addDevModal"><i class="fas fa-plus"></i></button>
-        </div>
-    </div>
-</div>
-
+<!-- القائمة الجانبية الذكية للانتقال بين الدفاتر -->
 <div class="offcanvas offcanvas-start bg-dark text-white" id="sidebarMenu">
-    <div class="offcanvas-header border-bottom border-secondary"><h5>القائمة</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="fw-bold text-info"><i class="fas fa-store ms-2"></i>لوحة التحكم</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
     <div class="offcanvas-body">
-        <div class="nav flex-column nav-pills">
-            <button class="nav-link active mb-2 text-end" data-bs-toggle="pill" data-bs-target="#tab-1" onclick="closeSidebar()"><i class="fas fa-mobile-alt ms-2"></i> الأجهزة</button>
-            <button class="nav-link mb-2 text-end text-white" data-bs-toggle="pill" data-bs-target="#tab-3" onclick="closeSidebar()"><i class="fas fa-shopping-cart ms-2"></i> النواقص</button>
+        <div class="nav flex-column nav-pills" id="mainTabs" role="tablist">
+            <button class="nav-link active mb-2 text-end" data-bs-toggle="pill" data-bs-target="#sec-maintenance" onclick="switchSection('maintenance')"><i class="fas fa-tools ms-2"></i> صيانة الأجهزة</button>
+            <button class="nav-link mb-2 text-end text-white" data-bs-toggle="pill" data-bs-target="#sec-debts" onclick="switchSection('debts')"><i class="fas fa-calculator ms-2"></i> دفتر الديون والشكك</button>
+            <button class="nav-link mb-2 text-end text-white" data-bs-toggle="pill" data-bs-target="#sec-orders" onclick="switchSection('orders')"><i class="fas fa-clipboard-list ms-2"></i> دفتر النواقص والطلبيات</button>
+            <button class="nav-link mb-2 text-end text-white" data-bs-toggle="pill" data-bs-target="#sec-inventory" onclick="switchSection('inventory')"><i class="fas fa-boxes ms-2"></i> إدارة المخزن والمبيعات</button>
+            <button class="nav-link mb-2 text-end text-white" data-bs-toggle="pill" data-bs-target="#sec-tasks" onclick="switchSection('tasks')"><i class="fas fa-bolt ms-2"></i> الخدمات والتركيبات الميدانية</button>
         </div>
     </div>
 </div>
 
-<div class="tab-content">
-    <div class="tab-pane fade show active" id="tab-1">
-        <div id="devContainer"></div>
-    </div>
-    <div class="tab-pane fade px-2" id="tab-3">
-        <h6 class="text-danger mt-2"><i class="fas fa-exclamation-circle"></i> قائمة النواقص</h6>
-        <div id="partsContainer"></div>
-    </div>
-</div>
-
-<div class="modal fade" id="addDevModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered px-3">
-        <form class="modal-content" id="devForm">
-            <div class="modal-header"><b>تسجيل جهاز</b></div>
-            <div class="modal-body">
-                <input type="text" id="cName" class="form-control mb-2" placeholder="اسم العميل" required>
-                <input type="text" id="dType" class="form-control mb-2" placeholder="نوع الجهاز" required>
-                <input type="text" id="dFault" class="form-control mb-2" placeholder="العطل" required>
-                <input type="text" id="dImei" class="form-control mb-2" placeholder="رقم الإيمي (IMEI)">
-                <input type="text" id="dAccessories" class="form-control mb-2" placeholder="الملحقات المستلمة (مثال: ريموت، شاحن، بدون)">
-                <div class="row g-2 mb-2">
-                    <div class="col-6">
-                        <label class="small text-muted">تاريخ الاستلام:</label>
-                        <input type="date" id="dReceiveDate" class="form-control" required>
-                    </div>
-                    <div class="col-6">
-                        <label class="small text-muted">تاريخ التسليم المتوقع:</label>
-                        <input type="date" id="dDeliveryDate" class="form-control">
-                    </div>
+<!-- محتوى الأقسام التفاعلية -->
+<div class="tab-content mt-2">
+    
+    <!-- ================= قسم صيانة الأجهزة ================= -->
+    <div class="tab-pane fade show active" id="sec-maintenance">
+        <div class="stats-grid">
+            <div class="stat-card"><span class="val text-info" id="m-stat-receive">0</span><span class="lbl">استلام</span></div>
+            <div class="stat-card"><span class="val text-warning" id="m-stat-active">0</span><span class="lbl">قيد العمل</span></div>
+            <div class="stat-card"><span class="val text-success" id="m-stat-ready">0</span><span class="lbl">جاهز</span></div>
+            <div class="stat-card"><span class="val text-secondary" id="m-stat-delivered">0</span><span class="lbl">تم التسليم</span></div>
+        </div>
+        <div class="filter-section">
+            <div class="row g-2">
+                <div class="col-6"><input type="text" id="m-search" class="form-control form-control-sm" placeholder="بحث باسم العميل أو الجهاز..." onkeyup="filterData('maintenance')"></div>
+                <div class="col-4">
+                    <select id="m-filter" class="form-select form-select-sm" onchange="filterData('maintenance')">
+                        <option value="الكل">كل الحالات</option>
+                        <option value="جاهز للصيانة">استلام</option>
+                        <option value="قيد الصيانة">قيد الصيانة</option>
+                        <option value="انتهى (جاهز)">جاهز للتسليم</option>
+                        <option value="تم التسليم">تم التسليم</option>
+                        <option value="قطع غير متوفرة">نواقص</option>
+                        <option value="غير قابل للصيانة">غير قابل للإصلاح</option>
+                    </select>
                 </div>
-                <textarea id="dNotes" class="form-control mb-2" placeholder="ملاحظات فنية..."></textarea>
-                <div class="row g-2">
-                    <div class="col-6"><input type="number" id="cPhone" class="form-control" placeholder="رقم الموبايل"></div>
-                    <div class="col-6"><input type="number" id="dCost" class="form-control" placeholder="التكلفة"></div>
+                <div class="col-2"><button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#addMainModal"><i class="fas fa-plus"></i></button></div>
+            </div>
+        </div>
+        <div class="cards-container" id="maintenanceContainer"></div>
+        
+        <div class="container-fluid px-2 mt-4">
+            <h6 class="text-danger border-bottom border-secondary pb-2"><i class="fas fa-exclamation-circle ms-1"></i>نواقص قطع غيار الصيانة السريعة:</h6>
+            <div id="m-partsContainer"></div>
+        </div>
+    </div>
+
+    <!-- ================= قسم الديون والحسابات ================= -->
+    <div class="tab-pane fade" id="sec-debts">
+        <div class="stats-grid">
+            <div class="stat-card" style="grid-column: span 2;"><span class="val text-success" id="d-stat-to-me">0 ج.م</span><span class="lbl">فلوس لينا عند الزباين</span></div>
+            <div class="stat-card" style="grid-column: span 2;"><span class="val text-danger" id="d-stat-on-me">0 ج.م</span><span class="lbl">فلوس علينا للموردين</span></div>
+        </div>
+        <div class="filter-section">
+            <div class="row g-2">
+                <div class="col-6"><input type="text" id="d-search" class="form-control form-control-sm" placeholder="بحث باسم الشخص..." onkeyup="filterData('debts')"></div>
+                <div class="col-4">
+                    <select id="d-filter" class="form-select form-select-sm" onchange="filterData('debts')">
+                        <option value="الكل">كل الحالات</option>
+                        <option value="ليا">فلوس ليا بره</option>
+                        <option value="عليا">فلوس عليا للغير</option>
+                    </select>
+                </div>
+                <div class="col-2"><button class="btn btn-danger btn-sm w-100" data-bs-toggle="modal" data-bs-target="#addDebtModal"><i class="fas fa-plus"></i></button></div>
+            </div>
+        </div>
+        <div class="cards-container" id="debtsContainer"></div>
+    </div>
+
+    <!-- ================= قسم النواقص والطلبيات ================= -->
+    <div class="tab-pane fade" id="sec-orders">
+        <div class="stats-grid">
+            <div class="stat-card"><span class="val text-info" id="o-stat-new">0</span><span class="lbl">طلب جديد</span></div>
+            <div class="stat-card"><span class="val text-warning" id="o-stat-process">0</span><span class="lbl">جاري التوفير</span></div>
+            <div class="stat-card"><span class="val text-success" id="o-stat-done">0</span><span class="lbl">تم التوفير</span></div>
+            <div class="stat-card"><span class="val text-secondary" id="o-stat-cancel">0</span><span class="lbl">ملغي</span></div>
+        </div>
+        <div class="filter-section">
+            <div class="row g-2">
+                <div class="col-5"><input type="text" id="o-search" class="form-control form-control-sm" placeholder="بحث بالطلب..." onkeyup="filterData('orders')"></div>
+                <div class="col-4">
+                    <select id="o-filter" class="form-select form-select-sm" onchange="filterData('orders')">
+                        <option value="الكل">كل التصنيفات</option>
+                        <option value="أجهزة جديدة">أجهزة جديدة</option>
+                        <option value="أجهزة مستعملة">أجهزة مستعملة</option>
+                        <option value="قطع غيار">قطع غيار</option>
+                        <option value="إكسسوارات">إكسسوارات</option>
+                        <option value="لوازم الدش">لوازم الدش</option>
+                    </select>
+                </div>
+                <div class="col-3"><button class="btn btn-warning btn-sm w-100 text-dark fw-bold" data-bs-toggle="modal" data-bs-target="#addOrderModal"><i class="fas fa-plus"></i> تسجيل</button></div>
+            </div>
+        </div>
+        <div class="cards-container" id="ordersContainer"></div>
+    </div>
+
+    <!-- ================= قسم المخزن والمبيعات ================= -->
+    <div class="tab-pane fade" id="sec-inventory">
+        <div class="stats-grid">
+            <div class="stat-card"><span class="val text-info" id="i-stat-items">0</span><span class="lbl">أصناف بالمخزن</span></div>
+            <div class="stat-card"><span class="val text-danger" id="i-stat-alert">0</span><span class="lbl">نواقص / أوشك</span></div>
+            <div class="stat-card"><span class="val text-success" id="i-stat-sales">0 ج.م</span><span class="lbl">مبيعات اليوم</span></div>
+            <div class="stat-card"><span class="val text-warning" id="i-stat-purchases">0 ج.م</span><span class="lbl">مشتريات اليوم</span></div>
+        </div>
+        <div class="filter-section">
+            <div class="row g-2">
+                <div class="col-5"><input type="text" id="i-search" class="form-control form-control-sm" placeholder="اسم أو باركود..." onkeyup="filterData('inventory')"></div>
+                <div class="col-4">
+                    <select id="i-filter" class="form-select form-select-sm" onchange="filterData('inventory')">
+                        <option value="الكل">كل حالة المخزون</option>
+                        <option value="متوفر">متوفر</option>
+                        <option value="أوشك على الانتهاء">أوشك على الانتهاء</option>
+                        <option value="نافذ">نافذ (0)</option>
+                    </select>
+                </div>
+                <div class="col-3 d-flex gap-1">
+                    <button class="btn btn-success btn-sm w-50" data-bs-toggle="modal" data-bs-target="#addInvItemModal"><i class="fas fa-plus"></i> صنف</button>
+                    <button class="btn btn-primary btn-sm w-50" data-bs-toggle="modal" data-bs-target="#addTransactionModal" onclick="loadItemsToSelect()"><i class="fas fa-shopping-cart"></i> فاتورة</button>
                 </div>
             </div>
-            <div class="modal-footer p-1"><button type="submit" class="btn btn-primary w-100">حفظ</button></div>
+        </div>
+        
+        <ul class="nav nav-tabs mx-2 mb-2" id="invSubTabs">
+            <li class="nav-item"><button class="nav-link active text-white bg-dark" data-bs-toggle="tab" data-bs-target="#inv-jard">الجرد الحالي</button></li>
+            <li class="nav-item"><button class="nav-link text-white bg-dark" data-bs-toggle="tab" data-bs-target="#inv-history">حركة البيع والشراء</button></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="inv-jard"><div class="cards-container" id="inventoryContainer"></div></div>
+            <div class="tab-pane fade px-2" id="inv-history"><div id="transactionsContainer"></div></div>
+        </div>
+    </div>
+
+    <!-- ================= قسم الخدمات والتركيبات ================= -->
+    <div class="tab-pane fade" id="sec-tasks">
+        <div class="stats-grid">
+            <div class="stat-card"><span class="val text-info" id="t-stat-new">0</span><span class="lbl">مهمة جديدة</span></div>
+            <div class="stat-card"><span class="val text-warning" id="t-stat-progress">0</span><span class="lbl">قيد التنفيذ</span></div>
+            <div class="stat-card"><span class="val text-success" id="t-stat-done">0</span><span class="lbl">تم الانتهاء</span></div>
+            <div class="stat-card"><span class="val text-secondary" id="t-stat-hold">0</span><span class="lbl">مؤجل</span></div>
+        </div>
+        <div class="filter-section">
+            <div class="row g-2">
+                <div class="col-6"><input type="text" id="t-search" class="form-control form-control-sm" placeholder="بحث باسم العميل أو الخدمة..." onkeyup="filterData('tasks')"></div>
+                <div class="col-4">
+                    <select id="t-filter" class="form-select form-select-sm" onchange="filterData('tasks')">
+                        <option value="الكل">كل الحالات</option>
+                        <option value="مهمة جديدة">مهمة جديدة</option>
+                        <option value="قيد التنفيذ">قيد التنفيذ</option>
+                        <option value="تم الانتهاء">تم الانتهاء</option>
+                        <option value="مؤجل">مؤجل</option>
+                    </select>
+                </div>
+                <div class="col-2"><button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#addTaskModal"><i class="fas fa-plus"></i></button></div>
+            </div>
+        </div>
+        <div class="cards-container" id="tasksContainer"></div>
+    </div>
+</div>
+
+<!-- ======================= جميع مودالات الإضافة والتعديل الموحدة ======================= -->
+
+<!-- 1. مودال إضافة صيانة جهاز -->
+<div class="modal fade" id="addMainModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="mainForm">
+            <div class="modal-header"><b>تسجيل جهاز للصيانة</b></div>
+            <div class="modal-body">
+                <input type="text" id="m-cName" class="form-control mb-2" placeholder="اسم العميل" required>
+                <input type="text" id="m-dType" class="form-control mb-2" placeholder="نوع الجهاز" required>
+                <input type="text" id="m-dFault" class="form-control mb-2" placeholder="العطل" required>
+                <input type="text" id="m-dImei" class="form-control mb-2" placeholder="رقم الإيمي (IMEI)">
+                <input type="text" id="m-dAccessories" class="form-control mb-2" placeholder="الملحقات المستلمة">
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="small text-muted">تاريخ الاستلام:</label><input type="date" id="m-dReceiveDate" class="form-control" required></div>
+                    <div class="col-6"><label class="small text-muted">تسليم متوقع:</label><input type="date" id="m-dDeliveryDate" class="form-control"></div>
+                </div>
+                <textarea id="m-dNotes" class="form-control mb-2" placeholder="ملاحظات فنية فحص سريعة..."></textarea>
+                <div class="row g-2">
+                    <div class="col-6"><input type="number" id="m-cPhone" class="form-control" placeholder="رقم الموبايل"></div>
+                    <div class="col-6"><input type="number" id="m-dCost" class="form-control" placeholder="التكلفة ج.م"></div>
+                </div>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-primary w-100">حفظ الجهاز</button></div>
         </form>
     </div>
 </div>
 
-<div class="modal fade" id="editModal" tabindex="-1">
+<!-- مودال تعديل صيانة جهاز -->
+<div class="modal fade" id="editMainModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered px-3">
-        <form class="modal-content" id="editForm">
-            <div class="modal-header"><b>تعديل بيانات الجهاز</b></div>
+        <form class="modal-content" id="editMainForm">
+            <div class="modal-header"><b>تعديل بيانات الجهاز وحالة الإصلاح</b></div>
             <div class="modal-body">
-                <input type="hidden" id="editId">
-                <label class="small text-info">اسم العميل:</label>
-                <input type="text" id="editCName" class="form-control mb-2">
-                <label class="small text-info">رقم الموبايل:</label>
-                <input type="number" id="editCPhone" class="form-control mb-2">
-                <label class="small text-info">الملحقات:</label>
-                <input type="text" id="editAccessories" class="form-control mb-2">
-                
+                <input type="hidden" id="editMId">
+                <input type="text" id="editMCName" class="form-control mb-2" placeholder="اسم العميل">
+                <input type="number" id="editMCPhone" class="form-control mb-2" placeholder="رقم الهاتف">
                 <div class="row g-2 mb-2">
-                    <div class="col-6">
-                        <label class="small text-info">تاريخ الاستلام:</label>
-                        <input type="date" id="editReceiveDate" class="form-control">
-                    </div>
-                    <div class="col-6">
-                        <label class="small text-info">تاريخ التسليم المتوقع:</label>
-                        <input type="date" id="editDeliveryDate" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row g-2 mb-2">
-                    <div class="col-6">
-                        <label class="small text-info">الحالة:</label>
-                        <select id="editStatus" class="form-select">
+                    <div class="col-6"><label class="small text-info">الحالة الحالية:</label>
+                        <select id="editMStatus" class="form-select">
                             <option value="جاهز للصيانة">استلام</option>
                             <option value="قيد الصيانة">قيد الصيانة</option>
                             <option value="انتهى (جاهز)">انتهى (جاهز)</option>
@@ -162,219 +288,763 @@
                             <option value="غير قابل للصيانة">غير قابل للصيانة</option>
                         </select>
                     </div>
-                    <div class="col-6">
-                        <label class="small text-info">التكلفة:</label>
-                        <input type="number" id="editCost" class="form-control">
-                    </div>
+                    <div class="col-6"><label class="small text-info">التكلفة (ج.م):</label><input type="number" id="editMCost" class="form-control"></div>
                 </div>
-                <label class="small text-info">ملاحظات فنية:</label>
-                <textarea id="editNotes" class="form-control"></textarea>
+                <textarea id="editMNotes" class="form-control" placeholder="ملاحظات الصيانة والقطع المستبدلة..."></textarea>
             </div>
             <div class="modal-footer p-1"><button type="submit" class="btn btn-success w-100">حفظ التعديلات</button></div>
         </form>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // الرابط الأساسي بدون سلاش في الآخر لمنع مشاكل الـ CORS
-    const BASE_DB_URL = "https://repairshop-e2483-default-rtdb.firebaseio.com"; 
+<!-- 2. مودال إضافة دين جديد -->
+<div class="modal fade" id="addDebtModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="debtForm">
+            <div class="modal-header"><b>تسجيل حساب / دين جديد بالدفتر</b></div>
+            <div class="modal-body">
+                <select id="dType" class="form-select mb-2" required>
+                    <option value="ليا">فلوس ليا بره (على زبون)</option>
+                    <option value="عليا">فلوس عليا للغير (لمورد أو شركة شحن)</option>
+                </select>
+                <input type="text" id="dName" class="form-control mb-2" placeholder="اسم الشخص بالكامل" required>
+                <input type="number" id="dPhone" class="form-control mb-2" placeholder="رقم الهاتف">
+                <input type="number" id="dAmount" class="form-control mb-2" placeholder="المبلغ (ج.م)" required>
+                <input type="date" id="dDate" class="form-control mb-2" required>
+                <textarea id="dNotes" class="form-control" placeholder="تفاصيل الدين أو البضاعة المتبقية..."></textarea>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-danger w-100">حفظ بالدفتر</button></div>
+        </form>
+    </div>
+</div>
 
-    document.getElementById('addDevModal').addEventListener('show.bs.modal', function () {
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('dReceiveDate').value = today;
+<!-- مودال تحديث / سداد الدين -->
+<div class="modal fade" id="editDebtModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="editDebtForm">
+            <div class="modal-header"><b>تحديث / تحصيل الحساب</b></div>
+            <div class="modal-body">
+                <input type="hidden" id="editDebtId">
+                <input type="text" id="editDName" class="form-control mb-2" readonly>
+                <label class="small text-info">المبلغ المتبقي الحالي (ج.م):</label>
+                <input type="number" id="editDAmount" class="form-control mb-2" required>
+                <textarea id="editDNotes" class="form-control" placeholder="ملاحظات الدفعة المستلمة..."></textarea>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-success w-100">تحديث الحساب كاش</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. مودال إضافة نواقص وطلبيات -->
+<div class="modal fade" id="addOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="orderForm">
+            <div class="modal-header"><b>تسجيل صنف ناقص أو طلبية زبون</b></div>
+            <div class="modal-body">
+                <select id="oCategory" class="form-select mb-2" required>
+                    <option value="أجهزة جديدة">أجهزة جديدة (تليفون، ريسيفر)</option>
+                    <option value="أجهزة مستعملة">أجهزة مستعملة</option>
+                    <option value="قطع غيار">قطع غيار (شاشات، باغات)</option>
+                    <option value="إكسسوارات">إكسسوارات</option>
+                    <option value="لوازم الدش">لوازم الدش (عدسات، ريموتات)</option>
+                </select>
+                <input type="text" id="oItemName" class="form-control mb-2" placeholder="الشيء المطلوب بالتفصيل" required>
+                <input type="text" id="oCustomer" class="form-control mb-2" placeholder="اسم الزبون">
+                <input type="number" id="oPhone" class="form-control mb-2" placeholder="رقم الموبايل">
+                <input type="number" id="oDeposit" class="form-control mb-2" placeholder="العربون المدفوع (إن وجد) ج.م" value="0">
+                <textarea id="oNotes" class="form-control" placeholder="مواصفات إضافية يطلبها العميل..."></textarea>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-warning w-100 text-dark fw-bold">حفظ الطلب</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- مودال تحديث حالة طلبيات النواقص -->
+<div class="modal fade" id="editOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="editOrderForm">
+            <div class="modal-header"><b>تحديث حالة طلبات الزباين</b></div>
+            <div class="modal-body">
+                <input type="hidden" id="editOrderId">
+                <input type="text" id="editOName" class="form-control mb-2" readonly>
+                <select id="editOStatus" class="form-select mb-2">
+                    <option value="طلب جديد">طلب جديد (في الانتظار)</option>
+                    <option value="جاري التوفير">جاري التوفير (عند المورد)</option>
+                    <option value="تم التوفير">تم التوفير (وصل المحل)</option>
+                    <option value="ملغي">ملغي</option>
+                </select>
+                <input type="number" id="editODeposit" class="form-control mb-2" placeholder="العربون ج.م">
+                <textarea id="editONotes" class="form-control" placeholder="تحديث التفاصيل..."></textarea>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-success w-100">تحديث حالة الطلب</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- 4. مودال إضافة صنف للمخزن -->
+<div class="modal fade" id="addInvItemModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="invItemForm">
+            <div class="modal-header"><b>إضافة صنف جديد لرفوف المخزن</b></div>
+            <div class="modal-body">
+                <input type="text" id="pName" class="form-control mb-2" placeholder="اسم الصنف (شاشة، باغة، ريسيفر)" required>
+                <div class="input-group mb-2" dir="ltr">
+                    <button class="btn btn-success" type="button" onclick="toggleScanner('itemScanner', 'pBarcode')"><i class="fas fa-camera"></i></button>
+                    <input type="text" id="pBarcode" class="form-control text-end" placeholder="الباركود / الرمز">
+                </div>
+                <div id="itemScanner" class="scanner-box"></div>
+                <input type="text" id="pCategory" class="form-control mb-2" placeholder="التصنيف">
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="small text-muted">جملة الشراء:</label><input type="number" id="pBuyPrice" class="form-control" required></div>
+                    <div class="col-6"><label class="small text-muted">سعر البيع قطاعي:</label><input type="number" id="pSellPrice" class="form-control" required></div>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label class="small text-muted">الكمية الحالية:</label><input type="number" id="pQty" class="form-control" value="1" required></div>
+                    <div class="col-6"><label class="small text-muted">حد الأمان (طلب):</label><input type="number" id="pAlertQty" class="form-control" value="2" required></div>
+                </div>
+                <textarea id="pNotes" class="form-control" placeholder="مكان الصنف بالرف..."></textarea>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-success w-100">تخزين المنتج</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- مودال فاتورة بيع / شراء سريعة -->
+<div class="modal fade" id="addTransactionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="transForm">
+            <div class="modal-header"><b>فاتورة سريعة (خروج / دخول بضاعة)</b></div>
+            <div class="modal-body">
+                <select id="tType" class="form-select mb-2" onchange="loadItemsToSelect()">
+                    <option value="بيع">عملية بيع (خروج من المخزن)</option>
+                    <option value="شراء">عملية شراء (زيادة للمخزن)</option>
+                    <option value="مرتجع">مرتجع بضاعة</option>
+                </select>
+                <button type="button" class="btn btn-outline-info btn-sm w-100 mb-2" onclick="toggleScanner('transScanner', 'transBarcodeSearch')"><i class="fas fa-barcode"></i> بيع سريع بقراءة الباركود بالكاميرا</button>
+                <div id="transScanner" class="scanner-box"></div>
+                <label class="small text-info">اختر الصنف المتوفر:</label>
+                <select id="tItemSelect" class="form-select mb-2" required></select>
+                <div class="row g-2">
+                    <div class="col-6"><label class="small text-info">الكمية المطلوبة:</label><input type="number" id="tQty" class="form-control" value="1" min="1" required></div>
+                    <div class="col-6"><label class="small text-info">السعر الفعلي بالفاتورة:</label><input type="number" id="tPrice" class="form-control" placeholder="سعر مخصص"></div>
+                </div>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-primary w-100">تأكيد وطباعة الحركة</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- 5. مودال إضافة مهمة ميدانية / تركيبات -->
+<div class="modal fade" id="addTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="taskForm">
+            <div class="modal-header"><b>تسجيل خدمة تركيب أو صيانة خارجية</b></div>
+            <div class="modal-body">
+                <input type="text" id="tCustomer" class="form-control mb-2" placeholder="اسم العميل" required>
+                <input type="number" id="tPhone" class="form-control mb-2" placeholder="رقم الهاتف">
+                <select id="tService" class="form-select mb-2" required>
+                    <option value="ضبط إشارة الدش">ضبط إشارة الدش / الريسيفر</option>
+                    <option value="تركيب كاميرات مراقبة">تركيب كاميرات مراقبة</option>
+                    <option value="تركيب شاشة عرض">تركيب شاشة عرض</option>
+                    <option value="اشتراك / تجديد بي إن سبورت">اشتراك / تجديد بي إن سبورت</option>
+                    <option value="خدمة منزلية أخرى">خدمة منزلية أخرى</option>
+                </select>
+                <input type="text" id="tAddress" class="form-control mb-2" placeholder="العنوان السكني بالتفصيل" required>
+                <input type="text" id="tWorker" class="form-control mb-2" placeholder="اسم الفني المسؤول">
+                <div class="row g-2">
+                    <div class="col-6"><label class="small text-muted">التاريخ المحدد:</label><input type="date" id="tDate" class="form-control" required></div>
+                    <div class="col-6"><label class="small text-muted">التكلفة المتفق عليها:</label><input type="number" id="tCost" class="form-control" placeholder="ج.م"></div>
+                </div>
+                <textarea id="tNotes" class="form-control mt-2" placeholder="طلبات العميل (محتاج سلك، ريموت، عدسة)..."></textarea>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-primary w-100">تأكيد وحفظ الحركة</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- مودال تعديل المهمة الميدانية -->
+<div class="modal fade" id="editTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered px-3">
+        <form class="modal-content" id="editTaskForm">
+            <div class="modal-header"><b>تحديث مأموريات التركيب الخارجي</b></div>
+            <div class="modal-body">
+                <input type="hidden" id="editTaskId">
+                <input type="text" id="editTCustomer" class="form-control mb-2" readonly>
+                <select id="editTStatus" class="form-select mb-2">
+                    <option value="مهمة جديدة">مهمة جديدة</option>
+                    <option value="قيد التنفيذ">قيد التنفيذ</option>
+                    <option value="تم الانتهاء">تم الانتهاء (خالصة)</option>
+                    <option value="مؤجل">مؤجل</option>
+                </select>
+                <input type="text" id="editTWorker" class="form-control mb-2" placeholder="الفني المسؤول">
+                <input type="number" id="editTCost" class="form-control mb-2" placeholder="التكلفة الفعلية">
+                <textarea id="editTNotes" class="form-control" placeholder="ملاحظات الإنهاء والمصروفات..."></textarea>
+            </div>
+            <div class="modal-footer p-1"><button type="submit" class="btn btn-success w-100">تحديث المهمة</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- استدعاء المكتبات الضرورية -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+    const DB_URL = "https://repairshop-e2483-default-rtdb.firebaseio.com/";
+    let globalData = {};
+    let html5QrcodeScanner = null;
+
+    // تهيئة تواريخ اليوم تلقائياً بالمودالات
+    ['addMainModal', 'addDebtModal', 'addTaskModal'].forEach(id => {
+        document.getElementById(id).addEventListener('show.bs.modal', function () {
+            const today = new Date().toISOString().split('T')[0];
+            if(id === 'addMainModal') document.getElementById('m-dReceiveDate').value = today;
+            if(id === 'addDebtModal') document.getElementById('dDate').value = today;
+            if(id === 'addTaskModal') document.getElementById('tDate').value = today;
+        });
     });
 
-    // دالة الاتصال المعدلة بالكامل لطلب ملفات الـ JSON الصريحة وحماية الصفحة من الانهيار
+    // دالة المعالجة والاتصال بالسيرفر
     async function api(path, method = "GET", body = null) {
+        document.getElementById('loading-overlay').style.display = 'flex';
         try {
-            document.getElementById('loading-overlay').style.display = 'flex';
-            
-            // التأكد من صياغة الرابط بشكل سليم 100% للسيرفر
-            const fullUrl = `${BASE_DB_URL}/${path}.json`;
-            
-            const options = { 
-                method, 
-                headers: { 'Content-Type': 'application/json' } 
-            };
+            const options = { method, headers: { 'Content-Type': 'application/json' } };
             if (body) options.body = JSON.stringify(body);
-            
-            const res = await fetch(fullUrl, options);
+            const res = await fetch(`${DB_URL}${path}.json`, options);
             document.getElementById('loading-overlay').style.display = 'none';
-            
-            if (!res.ok) return null;
-            return await res.json();
-        } catch (error) {
+            return res.json();
+        } catch(e) {
             document.getElementById('loading-overlay').style.display = 'none';
-            console.error("خطأ اتصال:", error);
+            console.error(e);
             return null;
         }
     }
 
-    async function loadAll() {
-        // طلب ملف الـ data.json مباشرة لمنع مشاكل التوجيه
-        const data = await api("data");
+    // جلب البيانات الشاملة من قواعد البيانات في طلب متوازي واحد لسرعة استجابة التطبيق
+    async function fetchDatabase() {
+        const [maintenance, debts, orders, inventory, tasks] = await Promise.all([
+            api("data"), api("debts_data"), api("orders_data"), api("inventory_data"), api("task_data")
+        ]);
         
-        if (!data) {
-            // إذا فشل الاتصال، الصفحة هتفتح برضه بس هتديك الرسالة دي عشان تعرف السبب
-            document.getElementById('devContainer').innerHTML = `
-                <div class="alert alert-warning text-center m-3">
-                    <h5>تنبيه من السيرفر:</h5>
-                    <p>الصفحة تعمل بنجاح، ولكن هناك عائق يمنع الاتصال بـ Firebase.</p>
-                    <small>تأكد من عدم وجود إضافات حجب إعلانات (AdBlock) في متصفحك، أو جرب فتح الصفحة من شبكة إنترنت أخرى.</small>
-                </div>`;
-            return;
-        }
+        globalData = {
+            maintenance: maintenance || { devices: {}, parts: {} },
+            debts: debts || { debts: {} },
+            orders: orders || { orders: {} },
+            inventory: inventory || { inventory: {}, transactions: {} },
+            tasks: tasks || { tasks: {} }
+        };
         
-        const cleanData = data || { devices: {}, parts: {} };
-        render(cleanData);
-        updateStats(cleanData);
-        runFilter(); 
+        renderAllSections();
     }
 
-    function updateStats(db) {
-        const devs = Object.values(db.devices || {});
-        document.getElementById('stat-receive').innerText = devs.filter(d => d.status === 'جاهز للصيانة').length;
-        document.getElementById('stat-active').innerText = devs.filter(d => d.status === 'قيد الصيانة').length;
-        document.getElementById('stat-ready').innerText = devs.filter(d => d.status === 'انتهى (جاهز)').length;
-        document.getElementById('stat-delivered').innerText = devs.filter(d => d.status === 'تم التسليم').length;
+    function renderAllSections() {
+        renderMaintenance();
+        renderDebts();
+        renderOrders();
+        renderInventory();
+        renderTasks();
     }
 
-    function render(db) {
-        const devDiv = document.getElementById('devContainer');
-        devDiv.innerHTML = '';
-        Object.values(db.devices || {}).reverse().forEach(d => {
-            let sClass = '';
-            switch(d.status) {
-                case 'انتهى (جاهز)': sClass = 'bg-success'; break;
-                case 'قيد الصيانة': sClass = 'bg-warning text-dark'; break;
-                case 'جاهز للصيانة': sClass = 'bg-info'; break;
-                case 'قطع غير متوفرة': sClass = 'bg-danger'; break;
-                case 'تم التسليم': sClass = 'bg-secondary'; break;
-                case 'غير قابل للصيانة': sClass = 'status-unrepairable'; break;
-                default: sClass = 'bg-secondary';
-            }
+    // التنقل الداخلي بدون لود
+    function switchSection(sectionId) {
+        closeSidebar();
+        filterData(sectionId);
+    }
 
-            devDiv.innerHTML += `
-                <div class="device-card dev-col" data-status="${d.status}" onclick="openEdit('${d.id}')">
-                    <div class="d-flex justify-content-between mb-1">
+    // --- 1. ريندر قسم الصيانة (مع تلوين الشارات الذكي) ---
+    function renderMaintenance() {
+        const devs = Object.values(globalData.maintenance.devices || {});
+        document.getElementById('m-stat-receive').innerText = devs.filter(d => d.status === 'جاهز للصيانة').length;
+        document.getElementById('m-stat-active').innerText = devs.filter(d => d.status === 'قيد الصيانة').length;
+        document.getElementById('m-stat-ready').innerText = devs.filter(d => d.status === 'انتهى (جاهز)').length;
+        document.getElementById('m-stat-delivered').innerText = devs.filter(d => d.status === 'تم التسليم').length;
+
+        const container = document.getElementById('maintenanceContainer');
+        container.innerHTML = '';
+        devs.reverse().forEach(d => {
+            // كود تلوين الشارات والباجات حسب حالة الصيانة الفعلية للجهاز
+            let badgeColor = "bg-primary";
+            if (d.status === "قيد الصيانة") badgeColor = "bg-warning text-dark";
+            else if (d.status === "انتهى (جاهز)") badgeColor = "bg-success text-white";
+            else if (d.status === "تم التسليم") badgeColor = "bg-secondary text-white";
+            else if (d.status === "قطع غير متوفرة") badgeColor = "bg-danger text-white";
+            else if (d.status === "غير قابل للصيانة") badgeColor = "status-unrepairable";
+
+            container.innerHTML += `
+                <div class="device-card border-maintenance m-row" data-status="${d.status}" onclick="openEditMain('${d.id}')">
+                    <div class="d-flex justify-content-between">
                         <b style="color:var(--customer-color)">${escapeHtml(d.name)}</b>
-                        <span class="badge ${sClass}" style="font-size:0.6rem">${d.status}</span>
+                        <span class="badge ${badgeColor} fs-7">${d.status}</span>
                     </div>
-                    <div class="small text-white-50"><i class="fas fa-mobile-alt"></i> ${escapeHtml(d.type)} | <i class="fas fa-tools"></i> ${escapeHtml(d.fault)}</div>
-                    
+                    <div class="small text-white-50 mt-1"><i class="fas fa-mobile-alt"></i> ${escapeHtml(d.type)} | <i class="fas fa-tools"></i> ${escapeHtml(d.fault)}</div>
                     <div class="extra-info">
                         ${d.phone ? `<span><i class="fas fa-phone-alt"></i> ${d.phone}</span>` : ''}
-                        ${d.imei ? `<span><i class="fas fa-barcode"></i> ${escapeHtml(d.imei)}</span>` : ''}
-                        ${d.accessories ? `<span><i class="fas fa-plug"></i> ملحقات: ${escapeHtml(d.accessories)}</span>` : ''}
+                        <span><i class="fas fa-calendar-plus text-info"></i> ${d.receiveDate}</span>
                     </div>
-
-                    <div class="extra-info border-top border-secondary pt-1 mt-1 text-white-50" style="font-size: 0.7rem;">
-                        ${d.receiveDate ? `<span><i class="fas fa-calendar-plus text-info"></i> استلام: ${d.receiveDate}</span>` : ''}
-                        ${d.deliveryDate ? `<span><i class="fas fa-calendar-check text-success"></i> تسليم: ${d.deliveryDate}</span>` : ''}
-                    </div>
-
-                    ${d.notes ? `<div class="notes-area"><b>ملاحظة:</b> ${escapeHtml(d.notes)}</div>` : ''}
-                    <div class="d-flex justify-content-between align-items-center mt-2">
-                        <span class="fw-bold text-white">${d.cost || 0} ج.م</span>
+                    ${d.notes ? `<div class="notes-area"><b>ملاحظة الفحص:</b> ${escapeHtml(d.notes)}</div>` : ''}
+                    <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-secondary">
+                        <span class="fw-bold">${d.cost || 0} ج.م</span>
                         <div>
-                            <i class="fab fa-whatsapp wa-icon me-2" onclick="event.stopPropagation(); sendWA('${d.phone}','${d.name}','${d.status}')"></i>
-                            <i class="fas fa-trash-alt del-icon" onclick="event.stopPropagation(); deleteItem('devices/${d.id}')"></i>
+                            <i class="fab fa-whatsapp wa-icon me-2" onclick="event.stopPropagation(); sendWA('${d.phone}', 'أهلاً أ/ ${d.name}، حالة جهازك (${d.type}) لدينا حالياً: [ ${d.status} ] بمحل محمد الجنبيهي.')"></i>
+                            <i class="fas fa-trash-alt del-icon" onclick="event.stopPropagation(); deleteItem('data/devices/${d.id}')"></i>
                         </div>
                     </div>
                 </div>`;
         });
 
-        const partsCont = document.getElementById('partsContainer');
+        // النواقص المرتبطة بالصيانة
+        const partsCont = document.getElementById('m-partsContainer');
         partsCont.innerHTML = '';
-        Object.values(db.parts || {}).forEach(p => {
-            partsCont.innerHTML += `<div class="list-item"><div><b>${escapeHtml(p.name)}</b><br><small class="text-info">لجهاز: ${escapeHtml(p.devInfo)}</small></div><i class="fas fa-check-circle text-success fs-4" onclick="resolvePart('${p.id}', '${p.deviceId}')"></i></div>`;
+        Object.values(globalData.maintenance.parts || {}).forEach(p => {
+            partsCont.innerHTML += `
+                <div class="list-item">
+                    <div><b>${escapeHtml(p.name)}</b> <span class="badge bg-danger ms-2">ناقص صيانة</span><br><small class="text-info">لجهاز العميل: ${escapeHtml(p.devInfo)}</small></div>
+                    <i class="fas fa-check-circle text-success fs-4 cursor-pointer" onclick="resolveMainPart('${p.id}', '${p.deviceId}')"></i>
+                </div>`;
         });
     }
 
-    function runFilter() {
-        let searchText = document.getElementById('search').value.toLowerCase();
-        let statusValue = document.getElementById('statusFilter').value;
-        
-        document.querySelectorAll('.dev-col').forEach(card => {
-            let textMatch = card.innerText.toLowerCase().includes(searchText);
-            let statusMatch = (statusValue === "الكل" || card.getAttribute('data-status') === statusValue);
-            
-            card.style.display = (textMatch && statusMatch) ? 'block' : 'none';
-        });
-    }
-
-    document.getElementById('devForm').onsubmit = async function(e) {
+    document.getElementById('mainForm').onsubmit = async function(e) {
         e.preventDefault();
         const id = "ID" + Date.now();
         await api(`data/devices/${id}`, "PUT", {
-            id, name: document.getElementById('cName').value, phone: document.getElementById('cPhone').value,
-            type: document.getElementById('dType').value, imei: document.getElementById('dImei').value,
-            fault: document.getElementById('dFault').value, notes: document.getElementById('dNotes').value,
-            cost: document.getElementById('dCost').value, status: 'جاهز للصيانة',
-            accessories: document.getElementById('dAccessories').value,
-            receiveDate: document.getElementById('dReceiveDate').value,
-            deliveryDate: document.getElementById('dDeliveryDate').value
+            id, name: document.getElementById('m-cName').value, phone: document.getElementById('m-cPhone').value,
+            type: document.getElementById('m-dType').value, imei: document.getElementById('m-dImei').value,
+            fault: document.getElementById('m-dFault').value, notes: document.getElementById('m-dNotes').value,
+            cost: document.getElementById('m-dCost').value, status: 'جاهز للصيانة',
+            accessories: document.getElementById('m-dAccessories').value,
+            receiveDate: document.getElementById('m-dReceiveDate').value,
+            deliveryDate: document.getElementById('m-dDeliveryDate').value
         });
-        bootstrap.Modal.getInstance(document.getElementById('addDevModal')).hide();
-        this.reset(); loadAll();
+        bootstrap.Modal.getInstance(document.getElementById('addMainModal')).hide();
+        this.reset(); fetchDatabase();
     };
 
-    async function openEdit(id) {
-        const d = await api(`data/devices/${id}`);
+    async function openEditMain(id) {
+        const d = globalData.maintenance.devices[id];
         if(!d) return;
-        document.getElementById('editId').value = id;
-        document.getElementById('editCName').value = d.name || '';
-        document.getElementById('editCPhone').value = d.phone || '';
-        document.getElementById('editStatus').value = d.status || 'جاهز للصيانة';
-        document.getElementById('editCost').value = d.cost || 0;
-        document.getElementById('editNotes').value = d.notes || '';
-        document.getElementById('editAccessories').value = d.accessories || '';
-        document.getElementById('editReceiveDate').value = d.receiveDate || '';
-        document.getElementById('editDeliveryDate').value = d.deliveryDate || '';
-        new bootstrap.Modal(document.getElementById('editModal')).show();
+        document.getElementById('editMId').value = id;
+        document.getElementById('editMCName').value = d.name || '';
+        document.getElementById('editMCPhone').value = d.phone || '';
+        document.getElementById('editMStatus').value = d.status || 'جاهز للصيانة';
+        document.getElementById('editMCost').value = d.cost || 0;
+        document.getElementById('editMNotes').value = d.notes || '';
+        new bootstrap.Modal(document.getElementById('editMainModal')).show();
     }
 
-    document.getElementById('editForm').onsubmit = async function(e) {
+    document.getElementById('editMainForm').onsubmit = async function(e) {
         e.preventDefault();
-        const id = document.getElementById('editId').value;
-        const status = document.getElementById('editStatus').value;
+        const id = document.getElementById('editMId').value;
+        const status = document.getElementById('editMStatus').value;
         
         if (status === "قطع غير متوفرة") {
-            let partName = prompt("ما هي القطعة الناقصة؟");
+            let partName = prompt("ما هي القطعة المطلوبة لاستكمال صيانة هذا الجهاز؟");
             if (partName) {
                 const pId = "PART" + Date.now();
-                const devData = await api(`data/devices/${id}`);
-                if(devData) {
-                    await api(`data/parts/${pId}`, "PUT", { id: pId, deviceId: id, name: partName, devInfo: `${devData.name} - ${devData.type}` });
-                }
+                const dev = globalData.maintenance.devices[id];
+                await api(`data/parts/${pId}`, "PUT", { id: pId, deviceId: id, name: partName, devInfo: `${dev.name} - ${dev.type}` });
             }
         }
         await api(`data/devices/${id}`, "PATCH", { 
-            name: document.getElementById('editCName').value, phone: document.getElementById('editCPhone').value,
-            status: status, cost: document.getElementById('editCost').value, notes: document.getElementById('editNotes').value,
-            accessories: document.getElementById('editAccessories').value,
-            receiveDate: document.getElementById('editReceiveDate').value,
-            deliveryDate: document.getElementById('editDeliveryDate').value
+            name: document.getElementById('editMCName').value, phone: document.getElementById('editMCPhone').value,
+            status: status, cost: document.getElementById('editMCost').value, notes: document.getElementById('editMNotes').value
         });
-        bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
-        loadAll();
+        bootstrap.Modal.getInstance(document.getElementById('editMainModal')).hide();
+        fetchDatabase();
     };
 
-    async function resolvePart(partId, deviceId) {
-        if(confirm("هل تم توفير القطعة؟")) {
+    async function resolveMainPart(partId, deviceId) {
+        if(confirm("هل تم توفير القطعة ونقل الجهاز لقيد الصيانة؟")) {
             await api(`data/parts/${partId}`, "DELETE");
             await api(`data/devices/${deviceId}`, "PATCH", { status: "قيد الصيانة" });
-            loadAll();
+            fetchDatabase();
         }
     }
 
-    async function deleteItem(path) { if(confirm('حذف نهائي؟')) { await api(`data/${path}`, "DELETE"); loadAll(); } }
-    function sendWA(p,n,s) { if(!p) return alert("لا يوجد رقم"); window.open(`https://wa.me/20${p}?text=أهلاً أ/ ${n}, حالة جهازك الآن: ${s}`); }
+    // --- 2. ريندر قسم الحسابات والديون ---
+    function renderDebts() {
+        const debts = Object.values(globalData.debts.debts || {});
+        let toMeSum = debts.filter(d => d.type === 'ليا').reduce((acc, d) => acc + Number(d.amount), 0);
+        let onMeSum = debts.filter(d => d.type === 'عليا').reduce((acc, d) => acc + Number(d.amount), 0);
+
+        document.getElementById('d-stat-to-me').innerText = toMeSum + " ج.م";
+        document.getElementById('d-stat-on-me').innerText = onMeSum + " ج.م";
+
+        const container = document.getElementById('debtsContainer');
+        container.innerHTML = '';
+        debts.reverse().forEach(d => {
+            let border = d.type === 'ليا' ? 'border-debt-to-me' : 'border-debt-on-me';
+            let amtColor = d.type === 'ليا' ? 'text-success' : 'text-danger';
+            if (Number(d.amount) === 0) amtColor = 'text-white-50';
+            
+            container.innerHTML += `
+                <div class="device-card ${border} d-row" data-type="${d.type}" onclick="openEditDebt('${d.id}')">
+                    <div class="d-flex justify-content-between">
+                        <b style="color:var(--customer-color)">${escapeHtml(d.name)}</b>
+                        <span class="badge ${d.type==='ليا'?'bg-success':'bg-danger'}">${d.type==='ليا'?'ليا بره':'عليا للغير'}</span>
+                    </div>
+                    <div class="extra-info">
+                        <span><i class="fas fa-calendar-day"></i> التاريخ: ${d.date}</span>
+                        ${d.phone ? `<span><i class="fas fa-phone-alt"></i> ${d.phone}</span>` : ''}
+                    </div>
+                    ${d.notes ? `<div class="notes-area"><b>بيان الدين:</b> ${escapeHtml(d.notes)}</div>` : ''}
+                    <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-secondary">
+                        <span class="fw-bold ${amtColor} fs-5">${d.amount} ج.م</span>
+                        <div>
+                            ${d.type==='ليا' && d.phone && d.amount > 0 ? `<i class="fab fa-whatsapp wa-icon me-2" onclick="event.stopPropagation(); sendWA('${d.phone}', 'السلام عليكم أ/ ${d.name}، نذكرك بالحساب المتبقي لدينا وهو [ ${d.amount} ج.م ] بمحل محمد الجنبيهي.')"></i>`:''}
+                            <i class="fas fa-trash-alt del-icon" onclick="event.stopPropagation(); deleteItem('debts_data/debts/${d.id}')"></i>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    document.getElementById('debtForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = "DEBT" + Date.now();
+        await api(`debts_data/debts/${id}`, "PUT", {
+            id, type: document.getElementById('dType').value, name: document.getElementById('dName').value,
+            phone: document.getElementById('dPhone').value, amount: Number(document.getElementById('dAmount').value),
+            date: document.getElementById('dDate').value, notes: document.getElementById('dNotes').value
+        });
+        bootstrap.Modal.getInstance(document.getElementById('addDebtModal')).hide();
+        this.reset(); fetchDatabase();
+    };
+
+    function openEditDebt(id) {
+        const d = globalData.debts.debts[id];
+        document.getElementById('editDebtId').value = id;
+        document.getElementById('editDName').value = d.name;
+        document.getElementById('editDAmount').value = d.amount;
+        document.getElementById('editDNotes').value = d.notes || '';
+        new bootstrap.Modal(document.getElementById('editDebtModal')).show();
+    }
+
+    document.getElementById('editDebtForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = document.getElementById('editDebtId').value;
+        await api(`debts_data/debts/${id}`, "PATCH", {
+            amount: Number(document.getElementById('editDAmount').value),
+            notes: document.getElementById('editDNotes').value
+        });
+        bootstrap.Modal.getInstance(document.getElementById('editDebtModal')).hide();
+        fetchDatabase();
+    };
+
+    // --- 3. ريندر قسم النواقص والطلبيات ---
+    function renderOrders() {
+        const orders = Object.values(globalData.orders.orders || {});
+        document.getElementById('o-stat-new').innerText = orders.filter(o => o.status === 'طلب جديد').length;
+        document.getElementById('o-stat-process').innerText = orders.filter(o => o.status === 'جاري التوفير').length;
+        document.getElementById('o-stat-done').innerText = orders.filter(o => o.status === 'تم التوفير').length;
+        document.getElementById('o-stat-cancel').innerText = orders.filter(o => o.status === 'ملغي').length;
+
+        const container = document.getElementById('ordersContainer');
+        container.innerHTML = '';
+        orders.reverse().forEach(o => {
+            container.innerHTML += `
+                <div class="device-card border-order o-row" data-cat="${o.category}" onclick="openEditOrder('${o.id}')">
+                    <div class="d-flex justify-content-between">
+                        <b style="color:var(--customer-color)">${escapeHtml(o.itemName)}</b>
+                        <span class="badge bg-warning text-dark">${o.status}</span>
+                    </div>
+                    <div class="small text-white-50 mt-1"><i class="fas fa-tags text-warning"></i> التصنيف: ${o.category}</div>
+                    <div class="extra-info">
+                        ${o.customer ? `<span><i class="fas fa-user text-info"></i> ${escapeHtml(o.customer)}</span>`:''}
+                        <span><i class="fas fa-money-bill-wave text-success"></i> عربون: ${o.deposit||0} ج.م</span>
+                    </div>
+                    ${o.notes ? `<div class="notes-area">${escapeHtml(o.notes)}</div>`:''}
+                    <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-secondary">
+                        <span class="small text-white-50">${o.date}</span>
+                        <div>
+                            <i class="fab fa-whatsapp wa-icon me-2" onclick="event.stopPropagation(); sendWA('${o.phone}', 'أهلاً أ/ ${o.customer||''}، بخصوص طلبك لـ (${o.itemName}) بمحل محمد الجنبيهي، حالة الطلب الحالية: [ ${o.status} ]')"></i>
+                            <i class="fas fa-trash-alt del-icon" onclick="event.stopPropagation(); deleteItem('orders_data/orders/${o.id}')"></i>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    document.getElementById('orderForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = "ORD" + Date.now();
+        const today = new Date().toISOString().split('T')[0];
+        await api(`orders_data/orders/${id}`, "PUT", {
+            id, category: document.getElementById('oCategory').value, itemName: document.getElementById('oItemName').value,
+            customer: document.getElementById('oCustomer').value, phone: document.getElementById('oPhone').value,
+            deposit: Number(document.getElementById('oDeposit').value), notes: document.getElementById('oNotes').value,
+            date: today, status: 'طلب جديد'
+        });
+        bootstrap.Modal.getInstance(document.getElementById('addOrderModal')).hide();
+        this.reset(); fetchDatabase();
+    };
+
+    function openEditOrder(id) {
+        const o = globalData.orders.orders[id];
+        document.getElementById('editOrderId').value = id;
+        document.getElementById('editOName').value = o.itemName;
+        document.getElementById('editOStatus').value = o.status;
+        document.getElementById('editODeposit').value = o.deposit || 0;
+        document.getElementById('editONotes').value = o.notes || '';
+        new bootstrap.Modal(document.getElementById('editOrderModal')).show();
+    }
+
+    document.getElementById('editOrderForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = document.getElementById('editOrderId').value;
+        await api(`orders_data/orders/${id}`, "PATCH", {
+            status: document.getElementById('editOStatus').value,
+            deposit: Number(document.getElementById('editODeposit').value),
+            notes: document.getElementById('editONotes').value
+        });
+        bootstrap.Modal.getInstance(document.getElementById('editOrderModal')).hide();
+        fetchDatabase();
+    };
+
+    // --- 4. ريندر قسم المخزن والمبيعات ---
+    function renderInventory() {
+        const items = Object.values(globalData.inventory.inventory || {});
+        const trans = Object.values(globalData.inventory.transactions || {});
+        const today = new Date().toISOString().split('T')[0];
+
+        let lowStockCount = items.filter(i => Number(i.qty) <= Number(i.alertQty)).length;
+        let todaySales = trans.filter(t => t.date === today && t.type === 'بيع').reduce((acc, t) => acc + (Number(t.price) * Number(t.qty)), 0);
+        let todayPurchases = trans.filter(t => t.date === today && t.type === 'شراء').reduce((acc, t) => acc + (Number(t.price) * Number(t.qty)), 0);
+
+        document.getElementById('i-stat-items').innerText = items.length;
+        document.getElementById('i-stat-alert').innerText = lowStockCount;
+        document.getElementById('i-stat-sales').innerText = todaySales + " ج.م";
+        document.getElementById('i-stat-purchases').innerText = todayPurchases + " ج.m";
+
+        const invContainer = document.getElementById('inventoryContainer');
+        invContainer.innerHTML = '';
+        items.reverse().forEach(i => {
+            let status = "متوفر"; let badge = "bg-success";
+            if(Number(i.qty)===0) { status = "نافذ"; badge = "status-low"; }
+            else if(Number(i.qty) <= Number(i.alertQty)) { status = "أوشك على الانتهاء"; badge = "bg-warning text-dark"; }
+
+            invContainer.innerHTML += `
+                <div class="device-card border-inventory i-row" data-status="${status}">
+                    <div class="d-flex justify-content-between">
+                        <b style="color:var(--customer-color)">${escapeHtml(i.name)}</b>
+                        <span class="badge ${badge}">${status}: ${i.qty} ق</span>
+                    </div>
+                    <div class="small text-white-50 mt-1"><i class="fas fa-barcode"></i> الباركود: ${i.barcode || 'لا يوجد'}</div>
+                    <div class="extra-info">
+                        <span class="text-warning">شراء: ${i.buyPrice} ج.م</span>
+                        <span class="text-success">بيع: ${i.sellPrice} ج.م</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-secondary">
+                        <span class="small text-white-50">حد الأمان: ${i.alertQty}</span>
+                        <div>
+                            <i class="fas fa-edit edit-icon me-2" onclick="openEditInventoryItem('${i.id}')"></i>
+                            <i class="fas fa-trash-alt del-icon" onclick="deleteItem('inventory_data/inventory/${i.id}')"></i>
+                        </div>
+                    </div>
+                </div>`;
+        });
+
+        const transContainer = document.getElementById('transactionsContainer');
+        transContainer.innerHTML = '';
+        trans.reverse().forEach(t => {
+            let badge = t.type === 'بيع' ? 'bg-success' : 'bg-warning text-dark';
+            transContainer.innerHTML += `
+                <div class="list-item">
+                    <div><b>${escapeHtml(t.itemName)}</b><span class="badge ${badge} mx-2">${t.type}</span><br>
+                    <small class="text-white-50">الكمية: ${t.qty} × ${t.price} ج.م | الإجمالي: ${t.qty*t.price} ج.م</small></div>
+                    <div class="text-end">
+                        <small class="text-info d-block mb-1">${t.date}</small>
+                        <i class="fas fa-trash-alt text-danger cursor-pointer fs-6" onclick="deleteItem('inventory_data/transactions/${t.id}')"></i>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function loadItemsToSelect() {
+        const select = document.getElementById('tItemSelect');
+        select.innerHTML = '';
+        Object.values(globalData.inventory.inventory || {}).forEach(i => {
+            select.innerHTML += `<option value="${i.id}">${i.name} (المتاح: ${i.qty})</option>`;
+        });
+    }
+
+    document.getElementById('invItemForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = "ITEM" + Date.now();
+        await api(`inventory_data/inventory/${id}`, "PUT", {
+            id, name: document.getElementById('pName').value, barcode: document.getElementById('pBarcode').value,
+            category: document.getElementById('pCategory').value, buyPrice: Number(document.getElementById('pBuyPrice').value),
+            sellPrice: Number(document.getElementById('pSellPrice').value), qty: Number(document.getElementById('pQty').value),
+            alertQty: Number(document.getElementById('pAlertQty').value), notes: document.getElementById('pNotes').value
+        });
+        bootstrap.Modal.getInstance(document.getElementById('addInvItemModal')).hide();
+        this.reset(); fetchDatabase();
+    };
+
+    document.getElementById('transForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const itemId = document.getElementById('tItemSelect').value;
+        const type = document.getElementById('tType').value;
+        const qty = Number(document.getElementById('tQty').value);
+        const item = globalData.inventory.inventory[itemId];
+
+        let price = document.getElementById('tPrice').value;
+        if(!price) price = type === 'بيع' ? item.sellPrice : item.buyPrice;
+
+        let newQty = Number(item.qty);
+        if(type === 'بيع') {
+            if(newQty < qty) { alert("المخزن لا يكفي!"); return; }
+            newQty -= qty;
+        } else { newQty += qty; }
+
+        const tId = "TRANS" + Date.now();
+        const today = new Date().toISOString().split('T')[0];
+        
+        await api(`inventory_data/transactions/${tId}`, "PUT", { id: tId, itemId, itemName: item.name, type, qty, price: Number(price), date: today });
+        await api(`inventory_data/inventory/${itemId}`, "PATCH", { qty: newQty });
+        bootstrap.Modal.getInstance(document.getElementById('addTransactionModal')).hide();
+        this.reset(); fetchDatabase();
+    };
+
+    async function openEditInventoryItem(id) {
+        const i = globalData.inventory.inventory[id];
+        let nName = prompt("اسم الصنف الجديد:", i.name);
+        let nQty = prompt("الكمية الفعلية بالمخزن:", i.qty);
+        let nBuy = prompt("سعر الشراء ج.م:", i.buyPrice);
+        let nSell = prompt("سعر البيع ج.م:", i.sellPrice);
+        if(nName && nQty && nBuy && nSell) {
+            await api(`inventory_data/inventory/${id}`, "PATCH", { name: nName, qty: Number(nQty), buyPrice: Number(nBuy), sellPrice: Number(nSell) });
+            fetchDatabase();
+        }
+    }
+
+    // --- 5. ريندر قسم الخدمات الميدانية ---
+    function renderTasks() {
+        const tasks = Object.values(globalData.tasks.tasks || {});
+        document.getElementById('t-stat-new').innerText = tasks.filter(t => t.status === 'مهمة جديدة').length;
+        document.getElementById('t-stat-progress').innerText = tasks.filter(t => t.status === 'قيد التنفيذ').length;
+        document.getElementById('t-stat-done').innerText = tasks.filter(t => t.status === 'تم الانتهاء').length;
+        document.getElementById('t-stat-hold').innerText = tasks.filter(t => t.status === 'مؤجل').length;
+
+        const container = document.getElementById('tasksContainer');
+        container.innerHTML = '';
+        tasks.reverse().forEach(t => {
+            container.innerHTML += `
+                <div class="device-card border-task t-row" data-status="${t.status}" onclick="openEditTask('${t.id}')">
+                    <div class="d-flex justify-content-between">
+                        <b style="color:var(--customer-color)">${escapeHtml(t.customer)}</b>
+                        <span class="badge bg-secondary">${t.status}</span>
+                    </div>
+                    <div class="small text-white fw-bold mt-1"><i class="fas fa-wrench text-info"></i> الخدمة: ${escapeHtml(t.service)}</div>
+                    <div class="extra-info">
+                        <span><i class="fas fa-map-marker-alt text-danger"></i> ${escapeHtml(t.address)}</span>
+                        ${t.worker ? `<span><i class="fas fa-user-cog"></i> الفني: ${escapeHtml(t.worker)}</span>`:''}
+                    </div>
+                    ${t.notes ? `<div class="notes-area">${escapeHtml(t.notes)}</div>`:''}
+                    <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-secondary">
+                        <span class="fw-bold text-success">${t.cost || 0} ج.م</span>
+                        <div>
+                            <i class="fab fa-whatsapp wa-icon me-2" onclick="event.stopPropagation(); sendWA('${t.phone}', 'أهلاً أ/ ${t.customer}، نود إخطارك بأن خدمة (${t.service}) حالتها الآن: [ ${t.status} ] سنترال محمد الجنبيهي.')"></i>
+                            <i class="fas fa-trash-alt del-icon" onclick="event.stopPropagation(); deleteItem('task_data/tasks/${t.id}')"></i>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    document.getElementById('taskForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = "TASK" + Date.now();
+        await api(`task_data/tasks/${id}`, "PUT", {
+            id, customer: document.getElementById('tCustomer').value, phone: document.getElementById('tPhone').value,
+            service: document.getElementById('tService').value, address: document.getElementById('tAddress').value,
+            worker: document.getElementById('tWorker').value, date: document.getElementById('tDate').value,
+            cost: Number(document.getElementById('tCost').value), notes: document.getElementById('tNotes').value,
+            status: 'مهمة جديدة'
+        });
+        bootstrap.Modal.getInstance(document.getElementById('addTaskModal')).hide();
+        this.reset(); fetchDatabase();
+    };
+
+    function openEditTask(id) {
+        const t = globalData.tasks.tasks[id];
+        document.getElementById('editTaskId').value = id;
+        document.getElementById('editTCustomer').value = t.customer;
+        document.getElementById('editTStatus').value = t.status;
+        document.getElementById('editTWorker').value = t.worker || '';
+        document.getElementById('editTCost').value = t.cost || 0;
+        document.getElementById('editTNotes').value = t.notes || '';
+        new bootstrap.Modal(document.getElementById('editTaskModal')).show();
+    }
+
+    document.getElementById('editTaskForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const id = document.getElementById('editTaskId').value;
+        await api(`task_data/tasks/${id}`, "PATCH", {
+            status: document.getElementById('editTStatus').value,
+            worker: document.getElementById('editTWorker').value,
+            cost: Number(document.getElementById('editTCost').value),
+            notes: document.getElementById('editTNotes').value
+        });
+        bootstrap.Modal.getInstance(document.getElementById('editTaskModal')).hide();
+        fetchDatabase();
+    };
+
+    // --- وظائف الفلترة والبحث والتحكم المشتركة ---
+    function filterData(section) {
+        let search = document.getElementById(`${section.charAt(0)}-search`).value.toLowerCase();
+        let filter = document.getElementById(`${section.charAt(0)}-filter`).value;
+        
+        document.querySelectorAll(`.${section.charAt(0)}-row`).forEach(card => {
+            let textMatch = card.innerText.toLowerCase().includes(search);
+            let filterMatch = true;
+            
+            if(section === 'maintenance') filterMatch = (filter === 'الكل' || card.getAttribute('data-status') === filter);
+            if(section === 'debts') filterMatch = (filter === 'الكل' || card.getAttribute('data-type') === filter);
+            if(section === 'orders') filterMatch = (filter === 'الكل' || card.getAttribute('data-cat') === filter);
+            if(section === 'inventory') filterMatch = (filter === 'الكل' || card.getAttribute('data-status') === filter);
+            if(section === 'tasks') filterMatch = (filter === 'الكل' || card.getAttribute('data-status') === filter);
+            
+            card.style.display = (textMatch && filterMatch) ? 'block' : 'none';
+        });
+    }
+
+    // كاميرا الباركود الموحدة لجميع حقول الإدخال
+    function toggleScanner(scannerDivId, targetInputId) {
+        const scannerDiv = document.getElementById(scannerDivId);
+        if (scannerDiv.style.display === 'block') { stopScanner(); } 
+        else {
+            stopScanner(); scannerDiv.style.display = 'block';
+            html5QrcodeScanner = new Html5Qrcode(scannerDivId);
+            html5QrcodeScanner.start(
+                { facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 120 } },
+                (decodedText) => {
+                    if(targetInputId === 'pBarcode') { document.getElementById(targetInputId).value = decodedText; } 
+                    else if(targetInputId === 'transBarcodeSearch') {
+                        let found = Object.values(globalData.inventory.inventory).find(item => item.barcode === decodedText);
+                        if(found) document.getElementById('tItemSelect').value = found.id;
+                        else alert("هذا الباركود غير متوفر بالمخزن!");
+                    }
+                    stopScanner();
+                }, (err) => {}
+            ).catch(err => { alert("خطأ كاميرا الباركود!"); scannerDiv.style.display = 'none'; });
+        }
+    }
+
+    function stopScanner() {
+        document.querySelectorAll('.scanner-box').forEach(el => el.style.display = 'none');
+        if (html5QrcodeScanner) { try { html5QrcodeScanner.stop().then(() => { html5QrcodeScanner = null; }); } catch(e) { html5QrcodeScanner = null; } }
+    }
+
+    document.querySelectorAll('.modal').forEach(m => m.addEventListener('hidden.bs.modal', stopScanner));
+
+    async function deleteItem(path) { if(confirm('هل تريد الحذف النهائي للسجل من قواعد بيانات السنترال؟')) { await api(path, "DELETE"); fetchDatabase(); } }
+    function sendWA(phone, msg) { if(!phone) return alert("لا يوجد رقم مسجل!"); window.open(`https://wa.me/20${phone}?text=${encodeURIComponent(msg)}`); }
     function escapeHtml(str) { return str ? str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])) : ''; }
     function closeSidebar() { bootstrap.Offcanvas.getInstance(document.getElementById('sidebarMenu'))?.hide(); }
 
-    loadAll();
+    // التشغيل الفوري عند الفتح
+    fetchDatabase();
 </script>
 </body>
 </html>
